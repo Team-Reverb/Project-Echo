@@ -10,7 +10,6 @@ public class PauseManager : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject pausePanel;
-    [SerializeField] private Button resumeButton;
 
     [Header("Scenes")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -92,7 +91,6 @@ public class PauseManager : MonoBehaviour
         }
 
         if (pausePanel != null) pausePanel.SetActive(true);
-        SelectResumeButton();
     }
 
     public void Resume()
@@ -127,22 +125,5 @@ public class PauseManager : MonoBehaviour
     {
         // Placeholder until saving is implemented
         Debug.Log("PauseManager: Save and Exit is not available yet.");
-    }
-
-    // Controller / Keyboard Navigation
-
-    void SelectResumeButton()
-    {
-        if (EventSystem.current == null)
-        {
-            Debug.LogWarning("PauseManager: No EventSystem in the scene. Buttons will not respond.");
-            return;
-        }
-
-        if (resumeButton == null) return;
-
-        EventSystem.current.firstSelectedGameObject = resumeButton.gameObject;
-        EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
     }
 }
