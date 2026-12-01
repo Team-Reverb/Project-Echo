@@ -235,10 +235,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 662158945546134544, guid: e2be9095986e4864cac20666ac3403b5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2be9095986e4864cac20666ac3403b5, type: 3}
 --- !u!1 &449772685
 GameObject:
@@ -295,7 +292,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1955444395528665006, guid: 15da525ef41cca8418ac5622afd337fe, type: 3}
       propertyPath: m_Name
-      value: HUD Canvas
+      value: Game UI Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 5326468573574165927, guid: 15da525ef41cca8418ac5622afd337fe, type: 3}
       propertyPath: player
