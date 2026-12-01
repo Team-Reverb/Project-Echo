@@ -67,6 +67,7 @@ public class PlayerController : MonoBehaviour
 
     public bool IsGrounded => isGrounded;
     public bool IsInCombat => isInCombat;
+    public bool InputEnabled { get; private set; } = true;
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
     public float HealthNormalized => maxHealth > 0 ? currentHealth / maxHealth : 0f;
@@ -361,6 +362,8 @@ public class PlayerController : MonoBehaviour
 
     public void SetInputEnabled(bool value)
     {
+        InputEnabled = value;
+
         if (value)
         {
             controls.Player.Enable();
