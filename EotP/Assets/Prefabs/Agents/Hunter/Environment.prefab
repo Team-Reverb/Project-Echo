@@ -1806,6 +1806,21 @@ MonoBehaviour:
   minShotDelay: 0.25
   maxShotDelay: 0.75
   projectileSpeed: 12
+  jumpingEnabled: 0
+  jumpSpeed: 10
+  maxJumpTime: 0.4
+  groundCheckDistance: 0.1
+  groundedGraceTime: 0.08
+  maxJumpHeight: 3
+  maxJumpReach: 3
+  minStepHeight: 0.5
+  scanInterval: 0.5
+  landingInset: 0.3
+  jumpChance: 0.3
+  jumpCooldown: 3
+  takeoffDistance: 1
+  approachTimeout: 4
+  maxAirTime: 2
 --- !u!114 &325739121102956144
 MonoBehaviour:
   m_ObjectHideFlags: 0

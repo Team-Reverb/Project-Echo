@@ -322,6 +322,14 @@ public class HunterAgent : Agent
             _lastAttackTime = Time.time;
             _attackReady = false;
             _hitPlayer = true;
+
+            PlayerController controller = collision.gameObject.GetComponent<PlayerController>();
+
+            if (controller)
+            {
+                controller.TakeDamage(_attackDamage);
+            }
+
         }
     }
 
