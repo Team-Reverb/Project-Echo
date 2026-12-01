@@ -275,6 +275,7 @@ GameObject:
   m_Component:
   - component: {fileID: 449772686}
   - component: {fileID: 449772687}
+  - component: {fileID: 449772688}
   m_Layer: 0
   m_Name: CheckpointManager
   m_TagString: Untagged
@@ -310,6 +311,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
   player: {fileID: 860904522}
+--- !u!114 &449772688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449772685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5272296fb7f30d14c8f77e3d50a57db3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveDebugKeys
+  firstLevelScene: Level1
 --- !u!1001 &587534762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -688,14 +702,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6210353598909289889, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1081563964}
   m_SourcePrefab: {fileID: 100100000, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
 --- !u!114 &860904522 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3787613870326359839, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
   m_PrefabInstance: {fileID: 860904521}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1081563960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c02ecbb595768604b9fcdf6c66298855, type: 3}
@@ -870,6 +887,31 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2be9095986e4864cac20666ac3403b5, type: 3}
+--- !u!1 &1081563960 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6210353598909289889, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
+  m_PrefabInstance: {fileID: 860904521}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1081563964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081563960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d4da94349bf624fadeaa84af06c948, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SafeGroundTracker
+  groundTag: Ground
+  checkDepth: 0.1
+  footInset: 0.05
+  hitPause: 0.15
+  fadeOutTime: 0.2
+  holdTime: 0.1
+  fadeInTime: 0.2
+  screenFade: {fileID: 0}
 --- !u!1 &1100878249
 GameObject:
   m_ObjectHideFlags: 0
@@ -1489,7 +1531,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FragilePlatforms
   breakDelay: 2
   respawnDelay: 3
-  requireContinuousContact: 1
+  requireContinuousContact: 0
   playerTag: Player
   minAlphaBeforeBreak: 0.3
 --- !u!1 &1206252224
@@ -1504,7 +1546,7 @@ GameObject:
   - component: {fileID: 1206252227}
   - component: {fileID: 1206252226}
   - component: {fileID: 1206252229}
-  - component: {fileID: 1206252228}
+  - component: {fileID: 1206252230}
   m_Layer: 0
   m_Name: Hazard
   m_TagString: Untagged
@@ -3749,19 +3791,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!114 &1206252228
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1206252224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd1843e9d3350fd418d11e45b128070b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HazardZone
-  damagePerSecond: 20
 --- !u!19719996 &1206252229
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -3800,6 +3829,19 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &1206252230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206252224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6209d29914bbb8c4b8646c46ee1a27d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpikeHazard
+  damage: 20
 --- !u!1 &1536227887
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,6 +4,8 @@ using UnityEngine;
 
 // Souls-style arena: the player enters through an ArenaEntrance and the exits stay sealed
 // until every enemy is dead. Dying resets the fight so it has to be entered again.
+// Clearing it autosaves, and a cleared arena stays cleared after loading a save.
+[RequireComponent(typeof(PersistentId))]
 public class ArenaEncounter : MonoBehaviour
 {
     [Serializable]
@@ -27,11 +29,22 @@ public class ArenaEncounter : MonoBehaviour
     public bool CanBegin => CurrentState == State.Waiting;
 
     private readonly List<GameObject> spawned = new List<GameObject>();
+    private PersistentId persistentId;
+
+    // Awake, so the state is already correct when ArenaEntrance.Start checks it.
+    // SaveManager is created before the scene loads, so it's safe to use here.
+    void Awake()
+    {
+        persistentId = GetComponent<PersistentId>();
+
+        if (SaveManager.Instance != null && SaveManager.Instance.IsArenaCleared(persistentId.Id))
+            CurrentState = State.Cleared;
+    }
 
     // Start (not Awake) so CheckpointManager.Instance is already set
     void Start()
     {
-        SetGates(true);
+        SetGates(CurrentState != State.Cleared);
         if (CheckpointManager.Instance != null)
             CheckpointManager.Instance.PlayerRespawned += ResetArena;
     }
@@ -66,6 +79,10 @@ public class ArenaEncounter : MonoBehaviour
     {
         CurrentState = State.Cleared;
         SetGates(false);
+
+        // Autosave on arena clear
+        if (SaveManager.Instance != null) SaveManager.Instance.MarkArenaCleared(persistentId.Id);
+
         Cleared?.Invoke();
     }
 

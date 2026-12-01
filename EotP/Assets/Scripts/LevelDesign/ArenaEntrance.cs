@@ -16,7 +16,12 @@ public class ArenaEntrance : InteractableBase
 
     void Start()
     {
-        if (encounter != null) encounter.Cleared += Open;
+        if (encounter == null) return;
+
+        encounter.Cleared += Open;
+
+        // Already cleared in a loaded save: open the door straight away
+        if (encounter.CurrentState == ArenaEncounter.State.Cleared) Open();
     }
 
     void OnDestroy()
