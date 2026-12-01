@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PersistentId))]
 public class Checkpoint : InteractableBase
 {
     [Header("Checkpoint")]
@@ -12,9 +13,13 @@ public class Checkpoint : InteractableBase
 
     private bool isActive;
     private bool isHighlighted;
+    private PersistentId persistentId;
 
     public bool IsActive => isActive;
     public Vector3 RespawnPosition => respawnPoint != null ? respawnPoint.position : transform.position;
+
+    // The ID the save file uses to find this checkpoint again
+    public string SaveId => persistentId.Id;
 
     // Shown by InteractionPromptUI as "Press [E] to rest"
     public override string Prompt => "rest";
@@ -22,6 +27,7 @@ public class Checkpoint : InteractableBase
     protected override void Awake()
     {
         base.Awake();
+        persistentId = GetComponent<PersistentId>();
         UpdateVisual();
     }
 

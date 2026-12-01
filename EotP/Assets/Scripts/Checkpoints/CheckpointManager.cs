@@ -34,6 +34,17 @@ public class CheckpointManager : MonoBehaviour
         respawnPosition = player.transform.position;
     }
 
+    // SaveManager fires PlayerRestored when Continue / New Game loads this level
+    void OnEnable()
+    {
+        if (SaveManager.Instance != null) SaveManager.Instance.PlayerRestored += RestoreFromSave;
+    }
+
+    void OnDisable()
+    {
+        if (SaveManager.Instance != null) SaveManager.Instance.PlayerRestored -= RestoreFromSave;
+    }
+
     void Update()
     {
         if (player != null && player.CurrentHealth <= 0f)
@@ -44,6 +55,34 @@ public class CheckpointManager : MonoBehaviour
 
     public void ActivateCheckpoint(Checkpoint checkpoint, PlayerController activatingPlayer)
     {
+        SetCurrentCheckpoint(checkpoint);
+
+        // Resting refills health, like a bonfire
+        activatingPlayer.Heal(activatingPlayer.MaxHealth);
+        Debug.Log("Checkpoint activated: " + checkpoint.name);
+
+        // Autosave on rest
+        if (SaveManager.Instance != null) SaveManager.Instance.RestAtCheckpoint(checkpoint.SaveId);
+    }
+
+    // Loading a save: light the saved checkpoint and put the player there.
+    // No heal and no save here, since nothing changed.
+    void RestoreFromSave(GameObject checkpointObject)
+    {
+        if (checkpointObject == null) return; // no checkpoint yet, so stay at the level start
+
+        if (!checkpointObject.TryGetComponent(out Checkpoint checkpoint))
+        {
+            Debug.LogWarning("CheckpointManager: Saved ID belongs to an object without a Checkpoint.", checkpointObject);
+            return;
+        }
+
+        SetCurrentCheckpoint(checkpoint);
+        MovePlayer(respawnPosition);
+    }
+
+    void SetCurrentCheckpoint(Checkpoint checkpoint)
+    {
         // Only one checkpoint is lit at a time
         if (currentCheckpoint != null && currentCheckpoint != checkpoint)
         {
@@ -53,22 +92,25 @@ public class CheckpointManager : MonoBehaviour
         currentCheckpoint = checkpoint;
         currentCheckpoint.SetActiveState(true);
         respawnPosition = checkpoint.RespawnPosition;
-
-        // Resting refills health, like a bonfire
-        activatingPlayer.Heal(activatingPlayer.MaxHealth);
-        Debug.Log("Checkpoint activated: " + checkpoint.name);
     }
 
     void Respawn()
     {
+        MovePlayer(respawnPosition);
+        player.Heal(player.MaxHealth);
+        PlayerRespawned?.Invoke();
+    }
+
+    void MovePlayer(Vector3 position)
+    {
+        if (player == null) return;
+
         if (playerRb != null)
         {
             playerRb.linearVelocity = Vector2.zero;
-            playerRb.position = respawnPosition;
+            playerRb.position = position;
         }
-        player.transform.position = respawnPosition;
-        player.Heal(player.MaxHealth);
-        PlayerRespawned?.Invoke();
+        player.transform.position = position;
     }
 
     void OnDestroy()
