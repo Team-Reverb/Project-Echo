@@ -14,9 +14,6 @@
         },
         {
             "m_Id": "1efe7b3090e6415ab6253a42d708ac72"
-        },
-        {
-            "m_Id": "ef164e24d88d4022b2ca1e20e202beea"
         }
     ],
     "m_Keywords": [],
@@ -1656,9 +1653,6 @@
         },
         {
             "m_Id": "1efe7b3090e6415ab6253a42d708ac72"
-        },
-        {
-            "m_Id": "ef164e24d88d4022b2ca1e20e202beea"
         }
     ]
 }
@@ -3625,51 +3619,6 @@
         "w": 0.0
     },
     "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "ef164e24d88d4022b2ca1e20e202beea",
-    "m_Guid": {
-        "m_GuidSerialized": "20629b8b-4274-41eb-bd18-7c5b9d21523b"
-    },
-    "promotedFromAssetID": "",
-    "promotedFromCategoryName": "",
-    "promotedOrdering": -1,
-    "m_Name": "Distance",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Distance",
-    "m_DefaultReferenceName": "_Distance",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "hideConnector": false,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": 0.0,
-    "m_FloatType": 0,
-    "m_LiteralFloatMode": false,
-    "m_RangeValues": {
-        "x": 0.0,
-        "y": 1.0
-    },
-    "m_SliderType": 0,
-    "m_SliderPower": 3.0,
-    "m_EnumType": 0,
-    "m_CSharpEnumString": "",
-    "m_EnumNames": [
-        "Default"
-    ],
-    "m_EnumValues": [
-        0
-    ]
 }
 
 {

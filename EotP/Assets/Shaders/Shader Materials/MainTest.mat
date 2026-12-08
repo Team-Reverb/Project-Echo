@@ -42,7 +42,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Scale: 30
-    - _Speed: 1
+    - _Speed: 3
     - _State: -0.25
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}

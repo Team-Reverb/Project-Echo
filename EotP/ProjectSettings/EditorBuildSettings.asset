@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 3a151cf03ef9862489da5d1119a2a927
   - enabled: 1
+    path: Assets/Scenes/SaveSelect.unity
+    guid: 5d0fe2f64157b3b40830d3a5d38b33f4
+  - enabled: 1
     path: Assets/Scenes/LevelSelect.unity
     guid: b1421af1b8e9e7244b414b5726586a72
   - enabled: 1
