@@ -10,6 +10,7 @@ public class LevelSelectList : MonoBehaviour
     [SerializeField] private GameObject backButton;
 
     [Header("Levels")]
+    [Tooltip("Levels ticked Is Unlocked here are always playable. The save also unlocks its current level and any finished levels.")]
     [SerializeField] private LevelData[] levels;
 
     private SceneLoader sceneLoader;
@@ -29,13 +30,27 @@ public class LevelSelectList : MonoBehaviour
 
         foreach (LevelData data in levels)
         {
-            LevelEntryUI entry = Instantiate(entryPrefab, listContainer);
-            entry.Setup(data, OnPlayPressed);
+            // Copy so the Inspector values aren't changed at runtime
+            LevelData shown = new LevelData
+            {
+                displayName = data.displayName,
+                description = data.description,
+                sceneName = data.sceneName,
+                isUnlocked = data.isUnlocked || IsUnlockedInSave(data.sceneName)
+            };
 
-            if (firstPlayable == null && data.isUnlocked) firstPlayable = entry;
+            LevelEntryUI entry = Instantiate(entryPrefab, listContainer);
+            entry.Setup(shown, OnPlayPressed);
+
+            if (firstPlayable == null && shown.isUnlocked) firstPlayable = entry;
         }
 
         return firstPlayable;
+    }
+
+    static bool IsUnlockedInSave(string sceneName)
+    {
+        return SaveManager.Instance != null && SaveManager.Instance.IsLevelAvailable(sceneName);
     }
 
     void OnPlayPressed(LevelData data)
@@ -48,7 +63,15 @@ public class LevelSelectList : MonoBehaviour
             return;
         }
 
-        sceneLoader.LoadScene(data.sceneName);
+        // Scene not in the build yet: let SceneLoader show its "not available" message
+        if (SaveManager.Instance == null || !Application.CanStreamedLevelBeLoaded(data.sceneName))
+        {
+            sceneLoader.LoadScene(data.sceneName);
+            return;
+        }
+
+        // The save's current level resumes at the last checkpoint. Other levels start from the beginning.
+        SaveManager.Instance.PlayLevel(data.sceneName);
     }
 
     void SelectStartingButton(LevelEntryUI firstPlayable)
