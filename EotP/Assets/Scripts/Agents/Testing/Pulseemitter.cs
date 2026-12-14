@@ -45,6 +45,7 @@ public class PulseEmitter : MonoBehaviour, IPulseSource
         if (lingerOverride >= 0f)
             pulse.LingerDuration = lingerOverride;
 
+        pulse.GetComponent<MaterialReveal>().target = gameObject;
         _pulses.Add(pulse);
         _cooldownTimer = cooldownDuration;
         return true;

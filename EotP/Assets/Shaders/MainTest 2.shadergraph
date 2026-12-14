@@ -2096,10 +2096,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
+            "x": 555.0003662109375,
+            "y": -146.0000457763672,
+            "width": 199.9998779296875,
+            "height": 40.99993133544922
         }
     },
     "m_Slots": [

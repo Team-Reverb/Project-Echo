@@ -50,6 +50,7 @@ public class EchoPulse : MonoBehaviour
     {
         line = GetComponent<LineRenderer>();
         circle = GetComponent<CircleCollider2D>();
+        
 
         line.useWorldSpace = false;
         line.loop = true;
