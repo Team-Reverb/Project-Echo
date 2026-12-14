@@ -1420,6 +1420,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StaticNPC (Template)
       objectReference: {fileID: 0}
+    - target: {fileID: 3560835193548512707, guid: ff46df0138a92e943a82a1f7269a66f2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1439,7 +1443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1520008850139776964, guid: 4a0ae0e79f3de714dbc0843eb0094dca, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3121733191656422295, guid: 4a0ae0e79f3de714dbc0843eb0094dca, type: 3}
       propertyPath: PatrolPoints.Array.data[0].y
