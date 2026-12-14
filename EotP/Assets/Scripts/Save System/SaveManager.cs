@@ -53,9 +53,7 @@ public class SaveManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
 
         // Start on the most recent save (or a blank one), so pressing Play on any level scene works.
-        int recent = SaveSystem.MostRecentSlot();
-        CurrentSlot = recent >= 0 ? recent : 0;
-        SetData(SaveSystem.Read(CurrentSlot) ?? NewData(SceneManager.GetActiveScene().name));
+        ReloadProfile();
     }
 
     void OnDestroy()
@@ -176,6 +174,17 @@ public class SaveManager : MonoBehaviour
 
         var loaded = SaveSystem.Read(CurrentSlot);
         if (loaded != null) SetData(loaded);
+    }
+
+    /// <summary>
+    /// Loads the most recent save of the current save profile (or a blank one).
+    /// AccountManager calls this after signing in or out, since each player has their own saves.
+    /// </summary>
+    public void ReloadProfile()
+    {
+        int recent = SaveSystem.MostRecentSlot();
+        CurrentSlot = recent >= 0 ? recent : 0;
+        SetData(SaveSystem.Read(CurrentSlot) ?? NewData(SceneManager.GetActiveScene().name));
     }
 
     // Queries / progression helpers

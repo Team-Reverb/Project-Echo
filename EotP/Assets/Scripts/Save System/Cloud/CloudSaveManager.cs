@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Unity.Services.Authentication;
 using Unity.Services.CloudSave;
-using Unity.Services.Core;
 using UnityEngine;
 
 /// <summary>
 /// Backs up every save slot to Unity Cloud Save and restores them from there.
-/// Creates itself when the game starts (like SaveManager) and signs the player in anonymously.
+/// Creates itself when the game starts. Signing in is handled by AccountManager.
 /// Each slot is stored under its own key: save_slot0, save_slot1, and so on.
 ///
-/// On startup it syncs once. For each slot, whichever copy (local or cloud) has the newer
-/// lastSavedUtc wins:
+/// Every time a player signs in, it syncs once. For each slot, whichever copy (local or cloud)
+/// has the newer lastSavedUtc wins:
 ///   - Cloud newer (or the slot only exists in the cloud): the cloud copy is written locally.
 ///   - Local newer (e.g. saved while offline): the local copy is uploaded.
 /// After that, it uploads the current slot every time SaveManager saves.
@@ -33,22 +31,20 @@ public class CloudSaveManager : MonoBehaviour
     /// <summary>Fires after a successful upload. Hook a "synced" icon to this if you want.</summary>
     public event Action Uploaded;
 
-    /// <summary>
-    /// Fires once the startup sync has finished, whether it worked or not (e.g. offline).
-    /// Menus wait for this so saves from other PCs show up.
-    /// </summary>
+    /// <summary>Fires when a sync finishes, whether it worked or not. Menus wait for this.</summary>
     public event Action SyncCompleted;
 
-    public bool IsSignedIn => servicesReady && AuthenticationService.Instance.IsSignedIn;
-    public bool IsSyncComplete { get; private set; }
+    /// <summary>False only while a sync is running. Menus wait until this is true.</summary>
+    public bool IsSyncComplete => !syncRunning;
 
-    bool servicesReady;
+    static bool IsSignedIn => AccountManager.Instance != null && AccountManager.Instance.IsSignedIn;
+
+    bool syncRunning;
     bool uploading;
     bool uploadPending;
-    Task<bool> signInTask;
     Task syncTask;
 
-    // Runs after SaveManager has bootstrapped, so SaveManager.Instance exists.
+    // Runs after SaveManager and AccountManager have bootstrapped.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Bootstrap()
     {
@@ -72,69 +68,40 @@ public class CloudSaveManager : MonoBehaviour
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        if (AccountManager.Instance != null) AccountManager.Instance.SignedIn += OnSignedIn;
     }
 
-    async void Start()
+    void Start()
     {
-        // Start the sync before listening for saves, so any upload waits for it first.
-        syncTask = SyncFromCloudAsync();
-
         if (SaveManager.Instance != null)
             SaveManager.Instance.Saved += OnLocalSaved;
         else
             Debug.LogWarning("[Cloud] No SaveManager found, cloud backup is off.");
-
-        await syncTask;
     }
 
     void OnDestroy()
     {
-        if (Instance == this && SaveManager.Instance != null)
-            SaveManager.Instance.Saved -= OnLocalSaved;
+        if (Instance != this) return;
+        if (AccountManager.Instance != null) AccountManager.Instance.SignedIn -= OnSignedIn;
+        if (SaveManager.Instance != null) SaveManager.Instance.Saved -= OnLocalSaved;
     }
 
     static string KeyFor(int slot) => KeyPrefix + slot;
 
-    /// <summary>
-    /// Signs in if needed. If a sign-in is already running, waits for that one
-    /// instead of starting a second (UGS throws if you sign in twice at once).
-    /// </summary>
-    Task<bool> EnsureSignedIn()
+    void OnSignedIn()
     {
-        if (IsSignedIn) return Task.FromResult(true);
-        if (signInTask == null || signInTask.IsCompleted) signInTask = SignInAsync();
-        return signInTask;
+        // Set before the sync starts, so menus that check right away know to wait
+        syncRunning = true;
+        syncTask = SyncFromCloudAsync();
     }
 
-    async Task<bool> SignInAsync()
-    {
-        try
-        {
-            if (UnityServices.State != ServicesInitializationState.Initialized)
-                await UnityServices.InitializeAsync();
-            servicesReady = true;
-
-            // Anonymous sign-in: no login screen. UGS remembers this player on this PC,
-            // so the same player ID comes back every launch.
-            if (!AuthenticationService.Instance.IsSignedIn)
-                await AuthenticationService.Instance.SignInAnonymouslyAsync();
-
-            Debug.Log($"[Cloud] Signed in. Player ID: {AuthenticationService.Instance.PlayerId}");
-            return true;
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning($"[Cloud] Sign-in failed, playing offline: {e.Message}");
-            return false;
-        }
-    }
-
-    /// <summary>Compares every local and cloud slot once at startup and keeps the newer copy of each.</summary>
+    /// <summary>Compares every local and cloud slot of the signed-in player and keeps the newer copy of each.</summary>
     async Task SyncFromCloudAsync()
     {
         try
         {
-            if (!await EnsureSignedIn()) return; // offline: keep using the local saves
+            if (!IsSignedIn) return;
 
             Dictionary<int, SaveData> cloudSaves = await DownloadAllAsync();
 
@@ -158,7 +125,7 @@ public class CloudSaveManager : MonoBehaviour
         }
         finally
         {
-            IsSyncComplete = true;
+            syncRunning = false;
             SyncCompleted?.Invoke();
         }
     }
@@ -198,7 +165,7 @@ public class CloudSaveManager : MonoBehaviour
         return false;
     }
 
-    /// <summary>Downloads every save slot this player has in the cloud.</summary>
+    /// <summary>Downloads every save slot the signed-in player has in the cloud.</summary>
     async Task<Dictionary<int, SaveData>> DownloadAllAsync()
     {
         var result = new Dictionary<int, SaveData>();
@@ -227,7 +194,7 @@ public class CloudSaveManager : MonoBehaviour
     void OnLocalSaved() => _ = UploadAsync();
 
     /// <summary>
-    /// Uploads the current slot. Waits for the startup sync first, so an old local save
+    /// Uploads the current slot. Waits for any running sync first, so an old local save
     /// can't overwrite newer cloud progress. If a save happens while an upload is running,
     /// one more upload runs afterwards so the cloud always ends up with the latest data.
     /// </summary>
@@ -244,8 +211,8 @@ public class CloudSaveManager : MonoBehaviour
             {
                 uploadPending = false;
 
-                // Offline: skip. The next local save (checkpoint, arena) tries again.
-                if (!await EnsureSignedIn()) return;
+                // Offline or signed out: the local save is enough. The next sync uploads it.
+                if (!IsSignedIn) return;
 
                 await UploadDataAsync(SaveManager.Instance.CurrentSlot, SaveManager.Instance.Data);
             }

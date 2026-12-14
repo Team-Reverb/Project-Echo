@@ -8,15 +8,51 @@ using UnityEngine;
 /// Disk I/O only. Knows nothing about gameplay.
 /// Each save slot is its own file: save_0.json, save_1.json, and so on.
 /// There is no limit on the number of slots.
+///
+/// Saves are kept in a folder per player (Saves/(player ID)), so different accounts and
+/// guests on the same PC never mix saves. "Local" is used when playing offline with no account.
 /// </summary>
 public static class SaveSystem
 {
     public const int CurrentVersion = 1;
+    public const string LocalProfile = "Local";
 
     const string FilePrefix = "save_";
     const string FileExtension = ".json";
+    const string ProfilePrefKey = "EotP.SaveProfile";
 
-    public static string PathFor(int slot) => Path.Combine(Application.persistentDataPath, $"{FilePrefix}{slot}{FileExtension}");
+    static string profile;
+
+    /// <summary>The player whose saves are being used. Remembered between launches.</summary>
+    public static string Profile
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(profile)) profile = PlayerPrefs.GetString(ProfilePrefKey, LocalProfile);
+            return profile;
+        }
+    }
+
+    /// <summary>Switches to another player's save folder. AccountManager calls this after signing in or out.</summary>
+    public static void SetProfile(string id)
+    {
+        profile = string.IsNullOrEmpty(id) ? LocalProfile : id;
+        PlayerPrefs.SetString(ProfilePrefKey, profile);
+        PlayerPrefs.Save();
+        MoveOldSaves();
+    }
+
+    static string Folder
+    {
+        get
+        {
+            string folder = Path.Combine(Application.persistentDataPath, "Saves", Profile);
+            Directory.CreateDirectory(folder);
+            return folder;
+        }
+    }
+
+    public static string PathFor(int slot) => Path.Combine(Folder, $"{FilePrefix}{slot}{FileExtension}");
     static string BackupFor(int slot) => PathFor(slot) + ".bak";
     static string TempFor(int slot) => PathFor(slot) + ".tmp";
 
@@ -28,10 +64,8 @@ public static class SaveSystem
     public static List<int> ListSlots()
     {
         var slots = new List<int>();
-        string folder = Application.persistentDataPath;
-        if (!Directory.Exists(folder)) return slots;
 
-        foreach (string file in Directory.GetFiles(folder, FilePrefix + "*" + FileExtension))
+        foreach (string file in Directory.GetFiles(Folder, FilePrefix + "*" + FileExtension))
         {
             if (!file.EndsWith(FileExtension)) continue; // skip .bak and .tmp files
 
@@ -132,6 +166,25 @@ public static class SaveSystem
         if (DateTime.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTime time))
             return time.ToUniversalTime();
         return DateTime.MinValue;
+    }
+
+    /// <summary>
+    /// Saves from before accounts existed sat directly in persistentDataPath. Move them into the
+    /// first signed-in player's folder, but only if that folder has no saves yet.
+    /// </summary>
+    static void MoveOldSaves()
+    {
+        if (Profile == LocalProfile) return;
+
+        string[] oldFiles = Directory.GetFiles(Application.persistentDataPath, FilePrefix + "*");
+        if (oldFiles.Length == 0 || ListSlots().Count > 0) return;
+
+        foreach (string file in oldFiles)
+        {
+            try { File.Move(file, Path.Combine(Folder, Path.GetFileName(file))); }
+            catch (Exception e) { Debug.LogWarning($"[Save] Couldn't move old save {file}: {e.Message}"); }
+        }
+        Debug.Log($"[Save] Moved {oldFiles.Length} old save file(s) into this player's folder.");
     }
 
     static SaveData TryRead(string path)
