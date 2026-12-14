@@ -6,15 +6,26 @@ using UnityEngine;
 /// <summary>Editor-only helpers. Must live in a folder named "Editor".</summary>
 public static class SaveTools
 {
-    [MenuItem("Tools/Save System/Delete Save")]
-    static void DeleteSave()
+    /// <summary>
+    /// Deletes every local save slot. If Cloud Sync is on, the cloud copies come back
+    /// the next time you press Play, so untick Tools/Save System/Cloud Sync for a real fresh start.
+    /// </summary>
+    [MenuItem("Tools/Save System/Delete All Saves")]
+    static void DeleteAllSaves()
     {
-        SaveSystem.Delete(0);
-        Debug.Log("[Save] Save deleted.");
+        int count = SaveSystem.ListSlots().Count;
+        SaveSystem.DeleteAll();
+        Debug.Log($"[Save] Deleted {count} local save slot(s).");
     }
 
     [MenuItem("Tools/Save System/Open Save Folder")]
-    static void OpenFolder() => EditorUtility.RevealInFinder(SaveSystem.PathFor(0));
+    static void OpenFolder()
+    {
+        // Select the most recent save file if there is one, otherwise just open the folder
+        int recent = SaveSystem.MostRecentSlot();
+        if (recent >= 0) EditorUtility.RevealInFinder(SaveSystem.PathFor(recent));
+        else EditorUtility.OpenWithDefaultApp(Application.persistentDataPath);
+    }
 
     [MenuItem("Tools/Save System/Fix Duplicate IDs In Open Scenes")]
     static void FixDuplicateIds()
