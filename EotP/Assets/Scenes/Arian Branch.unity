@@ -411,7 +411,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 816476471}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
@@ -2450,6 +2450,7 @@ GameObject:
   - component: {fileID: 1540866416}
   - component: {fileID: 1540866418}
   - component: {fileID: 1540866419}
+  - component: {fileID: 1540866420}
   m_Layer: 7
   m_Name: Solid
   m_TagString: Ground
@@ -2498,7 +2499,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 12d4c552a551bdf42ace997051d0941a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12698,6 +12699,24 @@ MonoBehaviour:
     - rid: 3673371203058008158
       type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!114 &1540866420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540866414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a943833775c7f0459115980500f3d20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaterialReveal
+  renderer: {fileID: 0}
+  lineRenderer: {fileID: 0}
+  tilemapRenderer: {fileID: 0}
+  target: {fileID: 0}
+  pulseTargets: []
+  minimumDistance: 5
 --- !u!1 &2022073736
 GameObject:
   m_ObjectHideFlags: 0

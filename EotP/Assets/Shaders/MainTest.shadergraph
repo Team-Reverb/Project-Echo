@@ -37,12 +37,6 @@
             "m_Id": "0dd5fa9d30e148d79b864bdf48c3e94b"
         },
         {
-            "m_Id": "9c9c40a418684d4eb4e405b977970ee9"
-        },
-        {
-            "m_Id": "c5d4b1beedb14552b3431190785d2f41"
-        },
-        {
             "m_Id": "e2fc5203e852458b89618b6103a45137"
         },
         {
@@ -529,12 +523,6 @@
                 "m_Id": "0dd5fa9d30e148d79b864bdf48c3e94b"
             },
             {
-                "m_Id": "9c9c40a418684d4eb4e405b977970ee9"
-            },
-            {
-                "m_Id": "c5d4b1beedb14552b3431190785d2f41"
-            },
-            {
                 "m_Id": "e2fc5203e852458b89618b6103a45137"
             }
         ]
@@ -757,33 +745,6 @@
     },
     "m_Labels": [],
     "m_Channel": 0
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.ColorRGBAMaterialSlot",
-    "m_ObjectId": "17c9ace2e5a24674a38cb7164c6cccb6",
-    "m_Id": 0,
-    "m_DisplayName": "Sprite Mask",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "SpriteMask",
-    "m_StageCapability": 2,
-    "m_CustomBinding": "",
-    "m_Value": {
-        "x": 1.0,
-        "y": 1.0,
-        "z": 1.0,
-        "w": 1.0
-    },
-    "m_DefaultValue": {
-        "x": 1.0,
-        "y": 1.0,
-        "z": 1.0,
-        "w": 1.0
-    },
-    "m_Labels": []
 }
 
 {
@@ -1028,10 +989,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1233.9998779296875,
-            "y": -301.0000305175781,
-            "width": 208.0,
-            "height": 433.00006103515625
+            "x": -998.0,
+            "y": -327.0,
+            "width": 208.00006103515625,
+            "height": 433.0
         }
     },
     "m_Slots": [
@@ -1933,8 +1894,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1441.0,
-            "y": -323.0,
+            "x": -1252.0,
+            "y": -275.0000305175781,
             "width": 138.0,
             "height": 34.0
         }
@@ -1989,32 +1950,6 @@
         "m_SerializableColors": []
     },
     "m_SerializedDescriptor": "VertexDescription.Tangent"
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.NormalMaterialSlot",
-    "m_ObjectId": "73f3bbe45e93498d92d2b78949a79168",
-    "m_Id": 0,
-    "m_DisplayName": "Normal (Tangent Space)",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "NormalTS",
-    "m_StageCapability": 2,
-    "m_CustomBinding": "",
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_Labels": [],
-    "m_Space": 3
 }
 
 {
@@ -2283,40 +2218,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "9c9c40a418684d4eb4e405b977970ee9",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.SpriteMask",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "17c9ace2e5a24674a38cb7164c6cccb6"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.SpriteMask"
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.SubtractNode",
     "m_ObjectId": "a27b704ae8de4d0bb22d555ec2c78170",
     "m_Group": {
@@ -2533,7 +2434,7 @@
     "m_ObjectId": "a941a1384f7a49d787af0569738d65f3",
     "m_Datas": [],
     "m_ActiveSubTarget": {
-        "m_Id": "cac509bcf2b94bfbb1b2c27b41934d28"
+        "m_Id": "fb59efc121874202adf83419631ed5ad"
     },
     "m_AllowMaterialOverride": false,
     "m_SurfaceType": 0,
@@ -3087,40 +2988,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "c5d4b1beedb14552b3431190785d2f41",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.NormalTS",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "73f3bbe45e93498d92d2b78949a79168"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.NormalTS"
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "c81f72589c054f50bdb8ae43b5b016f7",
     "m_Id": 0,
@@ -3243,12 +3110,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalSpriteLitSubTarget",
-    "m_ObjectId": "cac509bcf2b94bfbb1b2c27b41934d28"
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "ccc2225ebe17413f9d4ceb8388bb24da",
     "m_Id": 1,
@@ -3358,10 +3219,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -2059.0,
-            "y": 794.0,
-            "width": 0.0,
-            "height": 0.0
+            "x": -2117.999755859375,
+            "y": 908.9999389648438,
+            "width": 207.9998779296875,
+            "height": 301.99993896484375
         }
     },
     "m_Slots": [
@@ -3664,6 +3525,12 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalSpriteUnlitSubTarget",
+    "m_ObjectId": "fb59efc121874202adf83419631ed5ad"
 }
 
 {
