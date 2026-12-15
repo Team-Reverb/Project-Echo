@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
@@ -97,6 +99,28 @@ public class HunterAgent : Agent
 
         CurrentEpisode = 0;
         CumulativeReward = 0f;
+
+        NPCHealthComponent healthComponent = GetComponent<NPCHealthComponent>();
+        if (healthComponent != null)
+        {
+            IEnumerator FlashRed()
+            {
+                if (_renderer == null) yield break;
+                _renderer.color = Color.red;
+                yield return new WaitForSeconds(.15f);
+                _renderer.color = Color.gray;
+            }
+
+            void damage() // when hunter is damaged
+            {
+                IEnumerator co = FlashRed();
+                StartCoroutine(co);
+            }
+            void death() { Destroy(gameObject); } // when hunter is killed
+
+            healthComponent.DamageAction = (Action)damage;
+            healthComponent.DeathAction = (Action)death;
+        }
     }
 
     public void ResetPlayerInEnvironment()
@@ -159,7 +183,7 @@ public class HunterAgent : Agent
 
         for (int i = 0; i < MaxSpawnAttempts; i++)
         {
-            Vector2 local = new Vector2(Random.Range(min.x, max.x), Random.Range(min.y, max.y));
+            Vector2 local = new Vector2(UnityEngine.Random.Range(min.x, max.x), UnityEngine.Random.Range(min.y, max.y));
             Vector2 world = space != null ? (Vector2)space.TransformPoint(local) : local;
 
             if (Physics2D.OverlapCircle(world, SpawnClearRadius, GroundMask))
