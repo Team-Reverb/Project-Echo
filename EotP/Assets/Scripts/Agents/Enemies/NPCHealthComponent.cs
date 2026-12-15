@@ -18,6 +18,7 @@ public class NPCHealthComponent : MonoBehaviour
     void Start()
     {
         Health = MaxHealth;
+        Debug.Log("Health Component start : " + gameObject.name);
     }
 
 
@@ -36,9 +37,15 @@ public class NPCHealthComponent : MonoBehaviour
     private void OnDamage(float amount)
     {
         Debug.Log(amount + " damage taken by " + gameObject.name);
-        if (DamageAction != null) DamageAction?.Invoke();
+        if (DamageAction != null)
+        {
+            Debug.Log("1");
+            DamageAction?.Invoke();
+        }
+        
         else
         {
+            Debug.Log("2");
             IEnumerator FlashRed()
             {
                 SpriteRenderer _renderer = gameObject.GetComponent<SpriteRenderer>();

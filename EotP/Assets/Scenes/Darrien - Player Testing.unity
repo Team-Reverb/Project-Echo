@@ -566,6 +566,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6453832835651385399, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
+      propertyPath: testKey
+      value: 113
+      objectReference: {fileID: 0}
     - target: {fileID: 7631921259759058970, guid: 4210f55364c42424d9d79791d7fe3fec, type: 3}
       propertyPath: logTargetChanges
       value: 1
