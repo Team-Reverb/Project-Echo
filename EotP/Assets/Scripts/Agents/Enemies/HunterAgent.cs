@@ -82,6 +82,7 @@ public class HunterAgent : Agent
     {
         _renderer = GetComponent<SpriteRenderer>();
         _rigidBody = GetComponent<Rigidbody2D>();
+        if (Player == null) Player = GameObject.FindGameObjectWithTag("Player");
         _playerBody = Player.GetComponent<Rigidbody2D>();
         _pulseSource = Player.GetComponentInChildren<IPulseSource>();
         _bot = Player.GetComponent<ITrainingBot>();   // null outside training, that's fine

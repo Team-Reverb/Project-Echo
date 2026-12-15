@@ -101,6 +101,7 @@ public class ArenaEncounter : MonoBehaviour
         {
             if (spawn.prefab == null || spawn.point == null) continue;
             spawned.Add(Instantiate(spawn.prefab, spawn.point.position, Quaternion.identity));
+           
         }
     }
 
