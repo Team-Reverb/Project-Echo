@@ -119,7 +119,7 @@ public class HunterAgent : Agent
                 IEnumerator co = FlashOrange();
                 StartCoroutine(co);
             }
-            void death() { Destroy(gameObject); } // when hunter is killed
+            void death() { Destroy(gameObject.transform.parent.gameObject); } // when hunter is killed
 
             healthComponent.DamageAction = (Action)damage;
             healthComponent.DeathAction = (Action)death;

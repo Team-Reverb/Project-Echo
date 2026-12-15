@@ -181,7 +181,7 @@ public class BiterAgent : Agent
                 IEnumerator co = FlashRed();
                 StartCoroutine(co);            
             }
-            void death() { Destroy(gameObject);  } // when biter is killed
+            void death() { Destroy(gameObject.transform.parent.gameObject);  } // when biter is killed
 
             healthComponent.DamageAction = (Action)damage;
             healthComponent.DeathAction = (Action)death;
