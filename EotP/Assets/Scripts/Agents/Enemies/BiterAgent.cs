@@ -48,17 +48,27 @@ public class WanderingState : State
 
     private void RandomGoal()
     {
-        _goal = _agent.PatrolPoints[Random.Range(0, _agent.PatrolPoints.Count)];
+        if (_agent.PatrolPoints.Count > 0)
+        {
+            _goal = _agent.PatrolPoints[Random.Range(0, _agent.PatrolPoints.Count)];
+        }
+        
     }
 
     public override void OnUpdate() 
     {
+        
         GameObject gameObject = _agent.gameObject;
-        Vector2 sub = _goal - new Vector2(gameObject.transform.position.x, gameObject.transform.position.y);
+        
+        if (_goal != Vector2.zero) {
 
-        _agent.gameObject.GetComponent<Rigidbody2D>().AddForce(Vector2.Normalize(sub) * (_agent._moveSpeed / 2.5f )* Time.deltaTime, ForceMode2D.Force);
+            Vector2 sub = _goal - new Vector2(gameObject.transform.position.x, gameObject.transform.position.y);
 
-        if (sub.magnitude < 0.25f) { RandomGoal(); }
+            _agent.gameObject.GetComponent<Rigidbody2D>().AddForce(Vector2.Normalize(sub) * (_agent._moveSpeed / 2.5f) * Time.deltaTime, ForceMode2D.Force);
+
+            if (sub.magnitude < 0.25f) { RandomGoal(); }
+        }
+        
 
         if (_agent._goal != null) { _agent.ChangeState(1); }
     }

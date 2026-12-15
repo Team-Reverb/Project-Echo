@@ -964,9 +964,7 @@ MonoBehaviour:
   OriginalPosition: {x: 0, y: 0}
   CurrentEpisode: 0
   CumulativeReward: 0
-  PatrolPoints:
-  - {x: 0, y: 0}
-  - {x: 0, y: 1}
+  PatrolPoints: []
   NeuralNetwork: {fileID: 5022602860645237092, guid: f5ab8f5c9a548a84195c40a054e9a0ae, type: 3}
 --- !u!114 &1965853981569796646
 MonoBehaviour:

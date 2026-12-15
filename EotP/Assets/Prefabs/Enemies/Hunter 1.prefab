@@ -80,9 +80,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1497169525435341520, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2777252241904802701, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2959315646007620445, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4967673392223750016, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
       propertyPath: m_Name
       value: Hunter
+      objectReference: {fileID: 0}
+    - target: {fileID: 4967673392223750016, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8703070116647424135, guid: fdb4c5511b06042449fa6e58eac86555, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

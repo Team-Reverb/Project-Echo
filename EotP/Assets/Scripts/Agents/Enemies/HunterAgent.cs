@@ -102,18 +102,21 @@ public class HunterAgent : Agent
 
         NPCHealthComponent healthComponent = GetComponent<NPCHealthComponent>();
         if (healthComponent != null)
+
         {
-            IEnumerator FlashRed()
+            Debug.Log("Health Component Found");
+            IEnumerator FlashOrange()
             {
                 if (_renderer == null) yield break;
-                _renderer.color = Color.red;
+                _renderer.color = Color.orange;
                 yield return new WaitForSeconds(.15f);
                 _renderer.color = Color.gray;
             }
 
             void damage() // when hunter is damaged
             {
-                IEnumerator co = FlashRed();
+                Debug.Log("Damage");
+                IEnumerator co = FlashOrange();
                 StartCoroutine(co);
             }
             void death() { Destroy(gameObject); } // when hunter is killed
